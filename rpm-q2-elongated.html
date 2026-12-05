@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#536b2d">
+    <meta name="description" content="Explore the RPM Q2 Elongated, compare thickness options, view product photos, and choose your quantity at Tofu Pickleball.">
+    <title>RPM Q2 Elongated — Tofu Pickleball</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="products.js" defer></script>
+    <script src="cart-store.js" defer></script>
+    <script src="product-page.js" defer></script>
+  </head>
+  <body data-product-id="rpm-q2">
+    <div class="announcement">
+      <span>Free shipping on orders over $75</span>
+      <span class="announcement-note">A little more rally in every day.</span>
+    </div>
+    <header class="site-header">
+      <a class="wordmark" href="index.html" aria-label="Tofu Pickleball home">
+        <img class="brand-logo" src="images/tofu-logo.jpg" alt="">
+        <span>TOFU<span class="wordmark-sub">PICKLEBALL</span></span>
+      </a>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a href="index.html#shop">Shop paddles</a>
+        <a href="about-us.html">About Us</a>
+      </nav>
+      <a class="cart-button" href="index.html?cart=open#shop" aria-label="Open shopping bag">
+        Bag <span class="cart-count" id="cart-count">0</span>
+      </a>
+    </header>
+
+    <main class="pdp-main">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <a href="index.html">Home</a><span aria-hidden="true">/</span>
+        <a href="index.html#shop">Paddles</a><span aria-hidden="true">/</span>
+        <span aria-current="page">RPM Q2 Elongated</span>
+      </nav>
+
+      <section class="pdp-layout" aria-labelledby="pdp-title">
+        <div class="pdp-gallery">
+          <button class="pdp-image-stage" id="zoom-open" type="button" aria-label="Zoom product image">
+            <img id="pdp-main-image" src="images/rpm-q2-elongated-front.webp" alt="RPM Q2 Elongated, front view">
+            <span class="zoom-hint" aria-hidden="true">↗ Click to enlarge</span>
+          </button>
+          <div class="pdp-thumbnails" role="group" aria-label="Product photos">
+            <button class="pdp-thumbnail selected" type="button" data-image="front" aria-label="Show front view" aria-pressed="true">
+              <img src="images/rpm-q2-elongated-front.webp" alt="">
+            </button>
+            <button class="pdp-thumbnail" type="button" data-image="right" aria-label="Show angled view" aria-pressed="false">
+              <img src="images/rpm-q2-elongated-right.webp" alt="">
+            </button>
+          </div>
+        </div>
+
+        <div class="pdp-info">
+          <p class="eyebrow section-eyebrow">RPM · Q SERIES</p>
+          <h1 id="pdp-title">RPM Q2 Elongated</h1>
+          <p class="pdp-meta">14 mm / 16 mm · Elongated · Full-foam construction</p>
+          <p class="pdp-price">$<span id="pdp-price">250</span></p>
+          <p class="pdp-lede">A refined full-foam paddle balancing controlled aggression, accessible power, and predictable performance.</p>
+
+          <fieldset class="variant-picker thickness-picker">
+            <legend>Thickness <span id="selected-thickness">16 mm</span></legend>
+            <div class="variant-options" id="thickness-options"></div>
+          </fieldset>
+
+          <div class="quantity-picker">
+            <label for="pdp-quantity">Quantity</label>
+            <div class="quantity-input">
+              <button type="button" data-quantity-step="-1" aria-label="Decrease quantity">−</button>
+              <input id="pdp-quantity" type="number" min="1" step="1" value="1" required>
+              <button type="button" data-quantity-step="1" aria-label="Increase quantity">+</button>
+            </div>
+          </div>
+          <button class="button button-dark pdp-add-button" id="pdp-add" type="button">Add to bag <span aria-hidden="true">↗</span></button>
+          <p class="pdp-shipping-note">Shipping and taxes calculated at checkout.</p>
+          <a class="pdp-video-link" href="https://www.youtube.com/results?search_query=RPM+Q2+Elongated+pickleball+gameplay" target="_blank" rel="noopener noreferrer">▶ Watch the paddle in gameplay</a>
+        </div>
+      </section>
+
+      <section class="pdp-description" aria-labelledby="description-title">
+        <p class="eyebrow section-eyebrow">MADE TO PLAY YOUR WAY</p>
+        <h2 id="description-title">Meet the RPM Q2 Elongated<span>.</span></h2>
+        <div id="pdp-description-copy" class="pdp-description-copy"></div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <a class="wordmark footer-wordmark" href="index.html">
+        <img class="brand-logo" src="images/tofu-logo.jpg" alt="">
+        <span>TOFU<span class="wordmark-sub">PICKLEBALL</span></span>
+      </a>
+      <p>For the love of the next game.</p>
+      <div class="footer-links"><a href="index.html#shop">Shop</a><a href="about-us.html">About Us</a><a href="mailto:chrisnguyenstores@gmail.com">Contact</a><span>© 2026 TOFU PICKLEBALL</span></div>
+    </footer>
+
+    <dialog class="image-zoom-dialog" id="image-zoom-dialog" aria-label="Zoomed paddle image">
+      <button class="zoom-close" id="zoom-close" type="button" aria-label="Close enlarged image">×</button>
+      <img id="zoomed-image" src="" alt="">
+    </dialog>
+    <div class="toast" id="pdp-toast" role="status" aria-live="polite"></div>
+  </body>
+</html>

@@ -108,6 +108,7 @@ function renderProducts() {
         <div class="product-art">
           <span class="product-art-orbit" aria-hidden="true"></span>
           ${imageMarkup}
+          ${product.stock === 0 ? '<span class="stock-badge">Sold out</span>' : ""}
         </div>
         <div class="product-details">
           <div class="product-topline">
@@ -116,7 +117,7 @@ function renderProducts() {
           </div>
           <p class="product-meta">${product.meta}</p>
           <div class="product-card-actions">
-            <button class="add-button" type="button" data-add="${product.id}" data-variant="${variant.id}">Add to bag <span aria-hidden="true">+</span></button>
+            <button class="add-button" type="button" data-add="${product.id}" data-variant="${variant.id}" ${product.stock === 0 ? "disabled" : ""}>${product.stock === 0 ? "Sold out" : 'Add to bag <span aria-hidden="true">+</span>'}</button>
             <a class="video-link" href="${product.videoUrl}" target="_blank" rel="noopener noreferrer">▶ Watch gameplay</a>
             ${detailLink}
           </div>
@@ -164,6 +165,9 @@ function renderCart() {
   cartItems.innerHTML = lineItems.map((item) => {
     const product = products.find((candidate) => candidate.id === item.productId);
     const variant = getProductVariant(product, item.variantId);
+    const productQuantity = lineItems
+      .filter((cartItem) => cartItem.productId === product.id)
+      .reduce((sum, cartItem) => sum + cartItem.quantity, 0);
     const variantLabel = variant.name ? `<p class="cart-line-variant">${variant.name}</p>` : "";
     const imageMarkup = variant.images
       ? `<img class="cart-product-image" src="${variant.images.front}" alt="">`
@@ -178,8 +182,9 @@ function renderCart() {
         <div class="quantity-control" aria-label="${product.name} quantity">
           <button type="button" data-product="${product.id}" data-variant="${variant.id}" data-change="-1" aria-label="Remove one ${product.name}">−</button>
           <span>${item.quantity}</span>
-          <button type="button" data-product="${product.id}" data-variant="${variant.id}" data-change="1" aria-label="Add one ${product.name}">+</button>
+          <button type="button" data-product="${product.id}" data-variant="${variant.id}" data-change="1" aria-label="Add one ${product.name}" ${productQuantity >= product.stock ? "disabled" : ""}>+</button>
         </div>
+        ${product.stock === 0 ? '<p class="cart-line-stock">Sold out</p>' : ""}
       </div>
       <span class="cart-line-total">$${product.price * item.quantity}</span>
     </div>`;
@@ -207,19 +212,37 @@ productGrid.addEventListener("click", (event) => {
 
   const id = addButton.dataset.add;
   const variantId = addButton.dataset.variant;
+  const product = products.find((candidate) => candidate.id === id);
+  const inBag = window.tofuCart.getItems()
+    .filter((item) => item.productId === id)
+    .reduce((sum, item) => sum + item.quantity, 0);
+  if (inBag >= product.stock) {
+    showToast(product.stock === 0 ? "This paddle is sold out." : `Only ${product.stock} in stock.`);
+    return;
+  }
   window.tofuCart.add(id, variantId, 1);
   renderCart();
-  showToast(`${products.find((product) => product.id === id).name} added to your bag.`);
+  showToast(`${product.name} added to your bag.`);
 });
 
 cartItems.addEventListener("click", (event) => {
-  const quantityButton = event.target.closest("[data-quantity]");
+  const quantityButton = event.target.closest("[data-change]");
   if (!quantityButton) return;
 
   const id = quantityButton.dataset.product;
   const variantId = quantityButton.dataset.variant;
   const item = window.tofuCart.getItems().find((cartItem) => cartItem.productId === id && cartItem.variantId === variantId);
   const nextQuantity = item.quantity + Number(quantityButton.dataset.change);
+  if (nextQuantity > item.quantity) {
+    const product = products.find((candidate) => candidate.id === id);
+    const productQuantity = window.tofuCart.getItems()
+      .filter((cartItem) => cartItem.productId === id)
+      .reduce((sum, cartItem) => sum + cartItem.quantity, 0);
+    if (productQuantity >= product.stock) {
+      showToast(product.stock === 0 ? "This paddle is sold out." : `Only ${product.stock} in stock.`);
+      return;
+    }
+  }
   window.tofuCart.setQuantity(id, variantId, nextQuantity);
   renderCart();
 });
@@ -240,6 +263,13 @@ document.querySelector("#newsletter-form").addEventListener("submit", (event) =>
   event.currentTarget.reset();
 });
 
-renderProducts();
-renderCart();
-if (new URLSearchParams(window.location.search).get("cart") === "open") openCart();
+window.TOFU_INVENTORY_READY.then(() => {
+  renderProducts();
+  renderCart();
+  if (new URLSearchParams(window.location.search).get("cart") === "open") openCart();
+}).catch((error) => {
+  console.error("Could not load paddle pricing and inventory.", error);
+  const inventoryError = document.querySelector("#inventory-error");
+  inventoryError.textContent = "Paddle pricing and inventory couldn't be loaded. Please try again later.";
+  inventoryError.hidden = false;
+});

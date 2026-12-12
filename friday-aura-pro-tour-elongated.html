@@ -8,13 +8,20 @@
     <title>Friday Aura Pro Tour Elongated — Tofu Pickleball</title>
     <link rel="stylesheet" href="styles.css">
     <script src="products.js" defer></script>
+    <script src="inventory.js" defer></script>
     <script src="cart-store.js" defer></script>
     <script src="product-page.js" defer></script>
+    <script src="rotating-banners.js" defer></script>
   </head>
   <body data-product-id="friday-aura">
-    <div class="announcement">
-      <span>Free shipping on orders over $75</span>
-      <span class="announcement-note">A little more rally in every day.</span>
+    <div class="announcement" data-rotator role="group" aria-label="Store announcements">
+      <button class="announcement-arrow" type="button" data-rotator-previous aria-label="Previous announcement"><span aria-hidden="true">‹</span></button>
+      <div class="announcement-slides" aria-live="polite" aria-atomic="true">
+        <p data-rotator-slide>Welcome to Tofu Pickleball!</p>
+        <p data-rotator-slide hidden>Free Overgrip on every purchase!</p>
+        <p data-rotator-slide hidden>Have a question? Contact <a href="mailto:tofupickleball@gmail.com">tofupickleball@gmail.com</a></p>
+      </div>
+      <button class="announcement-arrow" type="button" data-rotator-next aria-label="Next announcement"><span aria-hidden="true">›</span></button>
     </div>
     <header class="site-header">
       <a class="wordmark" href="index.html" aria-label="Tofu Pickleball home">
@@ -23,6 +30,7 @@
       </a>
       <nav class="main-nav" aria-label="Main navigation">
         <a href="index.html#shop">Shop paddles</a>
+        <a href="used-paddles.html">Used Paddles</a>
         <a href="about-us.html">About Us</a>
       </nav>
       <a class="cart-button" href="index.html?cart=open#shop" aria-label="Open shopping bag">
@@ -54,7 +62,7 @@
           <p class="eyebrow section-eyebrow">FRIDAY · AURA PRO TOUR</p>
           <h1 id="pdp-title">Friday Aura Pro Tour Elongated</h1>
           <p class="pdp-meta">Tour-level flagship · MPP core · Elongated</p>
-          <p class="pdp-price">$<span id="pdp-price">189</span></p>
+          <p class="pdp-price">$<span id="pdp-price"></span></p>
           <p class="pdp-lede">Our new tour-level flagship with the MPP core. Pre-order now to secure launch allocation.</p>
 
           <fieldset class="variant-picker">

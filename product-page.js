@@ -4,6 +4,8 @@ if (!product || (!product.colorways && !product.images)) {
   throw new Error(`Product page data is missing for: ${productId}`);
 }
 
+const addButton = document.querySelector("#pdp-add");
+addButton.disabled = true;
 const hasColorways = Boolean(product.colorways && product.colorways.length);
 const mainImage = document.querySelector("#pdp-main-image");
 const quantityInput = document.querySelector("#pdp-quantity");
@@ -119,13 +121,19 @@ document.querySelectorAll(".pdp-thumbnail").forEach((button) => {
 document.querySelectorAll("[data-quantity-step]").forEach((button) => {
   button.addEventListener("click", () => {
     const quantity = Number.parseInt(quantityInput.value, 10) || 1;
-    quantityInput.value = String(Math.max(1, quantity + Number(button.dataset.quantityStep)));
+    const maxQuantity = Number.isInteger(product.stock) ? product.stock : Number.MAX_SAFE_INTEGER;
+    quantityInput.value = String(Math.max(1, Math.min(maxQuantity, quantity + Number(button.dataset.quantityStep))));
     quantityInput.setCustomValidity("");
   });
 });
 
 quantityInput.addEventListener("input", () => quantityInput.setCustomValidity(""));
-document.querySelector("#pdp-add").addEventListener("click", () => {
+addButton.addEventListener("click", () => {
+  if (product.stock === 0) {
+    showToast("This paddle is sold out.");
+    return;
+  }
+  if (!Number.isInteger(product.stock)) return;
   if (!quantityInput.checkValidity()) {
     quantityInput.reportValidity();
     return;
@@ -141,6 +149,13 @@ document.querySelector("#pdp-add").addEventListener("click", () => {
   const variantId = selectedThickness === null
     ? selectedColorway.id
     : `${selectedColorway.id}:${selectedThickness}`;
+  const inBag = window.tofuCart.getItems()
+    .filter((item) => item.productId === product.id)
+    .reduce((sum, item) => sum + item.quantity, 0);
+  if (inBag + quantity > product.stock) {
+    showToast(`Only ${Math.max(0, product.stock - inBag)} in stock.`);
+    return;
+  }
   window.tofuCart.add(product.id, variantId, quantity);
   updateCartCount();
   const itemName = selectedColorway.name || product.name;
@@ -161,3 +176,28 @@ zoomDialog.addEventListener("click", (event) => {
 document.querySelector("#pdp-description-copy").innerHTML = product.description;
 updateCartCount();
 updateOptions();
+
+window.TOFU_INVENTORY_READY.then(() => {
+  document.querySelector("#pdp-price").textContent = String(product.price);
+  const stockStatus = document.createElement("p");
+  stockStatus.className = "pdp-stock-status";
+  stockStatus.setAttribute("role", "status");
+  stockStatus.textContent = product.stock === 0 ? "Sold out" : `${product.stock} in stock`;
+  document.querySelector(".pdp-price").insertAdjacentElement("afterend", stockStatus);
+  quantityInput.max = String(product.stock);
+  document.querySelector(".quantity-picker").hidden = product.stock === 0;
+  if (product.stock === 0) {
+    addButton.textContent = "Sold out";
+    return;
+  }
+  addButton.disabled = false;
+}).catch((error) => {
+  console.error("Could not load paddle pricing and inventory.", error);
+  const addButton = document.querySelector("#pdp-add");
+  addButton.disabled = true;
+  const stockStatus = document.createElement("p");
+  stockStatus.className = "pdp-stock-status inventory-error";
+  stockStatus.setAttribute("role", "alert");
+  stockStatus.textContent = "Pricing and inventory are unavailable. Please try again later.";
+  document.querySelector(".pdp-price").insertAdjacentElement("afterend", stockStatus);
+});

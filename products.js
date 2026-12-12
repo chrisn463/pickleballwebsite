@@ -2,7 +2,6 @@ window.TOFU_PRODUCTS = [
   {
     id: "pioneer",
     name: "RPM Friction Pro V2 Elongated",
-    price: 250,
     category: "power",
     meta: "14 mm / 16 mm · Elongated · Axial Carbon Layup",
     description: "The RPM Friction Pro V2 Elongated utilizes new technology to improve upon 2025’s paddle of the year, the RPM Friction Pro. The V2 includes RPM’s new Axial Carbon Layup, coupled with an enhanced EVA foam ring to generate elite spin & power and enhance the biggest sweet spot on the market. Co-designed and built by James Ignatowich, a top 10 world-ranked professional pickleball player, the RPM Friction Pro line was engineered with professional, advanced play in mind. RPM LABS has combined its CarbonBite Surface, Axial Carbon Layup, and Tri-Density Core technologies to engineer revolutionary performance for every player.\n\nThe Friction Pro’s elongated shape offers extended reach for high balls, volley attacks, and singles play. This shape emulates tennis racquet play, with heightened power for next-level drives. With a thicker 16mm core, this high-performance paddle delivers increased stability and plush shock absorption, with elite power that feels controllable. The Friction Pro 16mm Elongated paddle is designed for players prioritizing power, reach, and aggressive play, without losing out on stability and control.\n\nThe 16mm Elongated model is James Ignatowich’s competition paddle of choice. “This paddle is for anyone. It’s forgiving, and controllable, but the top end power and spin are elite.” - James Ignatowich",
@@ -44,7 +43,6 @@ window.TOFU_PRODUCTS = [
   {
     id: "rpm-q2",
     name: "RPM Q2 Elongated",
-    price: 250,
     category: "power",
     meta: "14 mm / 16 mm · Elongated · Full-foam construction",
     description: `<p>The RPM Q2 is the launch model of RPM’s new Q Series, developed in collaboration with legendary paddle engineer and reviewer, John Kew.</p>
@@ -64,7 +62,6 @@ window.TOFU_PRODUCTS = [
   {
     id: "rpm-jade",
     name: "RPM Jade Elongated",
-    price: 270,
     category: "power",
     meta: "16 mm · Elongated · Full-foam core · SICmatrix surface",
     description: `<p>The RPM Jade is the newest addition to RPM's full-foam lineup, built around a single obsession: spin that lasts.</p>
@@ -84,7 +81,6 @@ window.TOFU_PRODUCTS = [
   {
     id: "friday-aura",
     name: "Friday Aura Pro Tour Elongated",
-    price: 189,
     category: "power",
     meta: "Tour-level flagship · MPP core · Elongated",
     description: "<p>Our new tour-level flagship with the MPP core. Pre-order now to secure launch allocation.</p>",
@@ -116,7 +112,6 @@ window.TOFU_PRODUCTS = [
   {
     id: "friday-aura-epp",
     name: "Friday Aura Pro Tour Elongated EPP",
-    price: 189,
     category: "power",
     meta: "Tour-level flagship · EPP core · Elongated",
     description: "<p>Our new tour-level flagship with the EPP core. Pre-order now to secure launch allocation.</p>",
@@ -148,7 +143,6 @@ window.TOFU_PRODUCTS = [
   {
     id: "baseline",
     name: "Selkirk Boomstik ST",
-    price: 350,
     category: "power",
     meta: "Elongated · InfiniGrit® Ultra · Adjustable MOI Tuning",
     description: `<p><strong>Simply unstoppable.</strong> The Selkirk Boomstik® ST™ has the same explosive power as the original Project Boomstik®, loaded with technology upgrades. Significantly more spin and grit durability. Enhanced dwell time for better resets. Adjustable performance tuning. And rally-ending power.</p>
@@ -205,7 +199,6 @@ window.TOFU_PRODUCTS = [
   {
     id: "soft-game",
     name: "Selkirk OMNI",
-    price: 300,
     category: "all-court",
     meta: "All-court · Foam core · Power · Control · Spin",
     description: `<p><strong>OMNI — Definition: of all things.</strong></p>

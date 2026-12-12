@@ -8,13 +8,20 @@
     <title>Tofu Pickleball — Find your next paddle</title>
     <link rel="stylesheet" href="styles.css">
     <script src="products.js" defer></script>
+    <script src="inventory.js" defer></script>
     <script src="cart-store.js" defer></script>
     <script src="app.js" defer></script>
+    <script src="rotating-banners.js" defer></script>
   </head>
   <body>
-    <div class="announcement">
-      <span>Free shipping on orders over $75</span>
-      <span class="announcement-note">A little more rally in every day.</span>
+    <div class="announcement" data-rotator role="group" aria-label="Store announcements">
+      <button class="announcement-arrow" type="button" data-rotator-previous aria-label="Previous announcement"><span aria-hidden="true">‹</span></button>
+      <div class="announcement-slides" aria-live="polite" aria-atomic="true">
+        <p data-rotator-slide>Welcome to Tofu Pickleball!</p>
+        <p data-rotator-slide hidden>Free Overgrip on every purchase!</p>
+        <p data-rotator-slide hidden>Have a question? Contact <a href="mailto:tofupickleball@gmail.com">tofupickleball@gmail.com</a></p>
+      </div>
+      <button class="announcement-arrow" type="button" data-rotator-next aria-label="Next announcement"><span aria-hidden="true">›</span></button>
     </div>
 
     <header class="site-header">
@@ -24,8 +31,8 @@
       </a>
       <nav class="main-nav" aria-label="Main navigation">
         <a href="#shop">Shop paddles</a>
+        <a href="used-paddles.html">Used Paddles</a>
         <a href="about-us.html">About Us</a>
-        <a href="#shop">Find your paddle</a>
       </nav>
       <button class="cart-button" id="cart-open" type="button" aria-label="Open shopping bag">
         Bag <span class="cart-count" id="cart-count">0</span>
@@ -65,6 +72,47 @@
         <div class="hero-bottom-note"><span>01</span> GEAR UP. GET OUT. PLAY MORE.</div>
       </section>
 
+      <section class="home-message-carousel" data-rotator aria-label="Tofu Pickleball highlights">
+        <div class="home-message-slides" aria-live="polite" aria-atomic="true">
+          <article class="home-message-slide" data-rotator-slide>
+            <div class="home-message-copy">
+              <p class="eyebrow">COURT SPOTLIGHT <span>01</span></p>
+              <h2>Hot Paddles Today!</h2>
+              <p>Find your next court favorite.</p>
+              <a class="home-message-link" href="#shop">Explore paddles <span aria-hidden="true">↗</span></a>
+            </div>
+            <img class="home-message-art" src="images/banner-hot-paddles.svg" alt="">
+          </article>
+          <article class="home-message-slide" data-rotator-slide hidden>
+            <div class="home-message-copy">
+              <p class="eyebrow">FIND YOUR FIT <span>02</span></p>
+              <h2>What's your paddle?</h2>
+              <p>Power, touch, or a bit of both? Explore your options.</p>
+              <a class="home-message-link" href="#shop">Find your match <span aria-hidden="true">↗</span></a>
+            </div>
+            <img class="home-message-art" src="images/banner-paddle-match.svg" alt="">
+          </article>
+          <article class="home-message-slide" data-rotator-slide hidden>
+            <div class="home-message-copy">
+              <p class="eyebrow">TRY BEFORE YOU BUY <span>03</span></p>
+              <h2>Any available demos?</h2>
+              <p>Curious about trying a paddle? Get in touch.</p>
+              <a class="home-message-link" href="mailto:tofupickleball@gmail.com?subject=Paddle%20demo%20question">Ask about demos <span aria-hidden="true">↗</span></a>
+            </div>
+            <img class="home-message-art" src="images/banner-paddle-demos.svg" alt="">
+          </article>
+        </div>
+        <div class="home-message-controls">
+          <button class="carousel-arrow" type="button" data-rotator-previous aria-label="Previous highlight">←</button>
+          <div class="carousel-dots" role="group" aria-label="Choose a highlight">
+            <button type="button" data-rotator-to="0" aria-label="Show Hot Paddles Today" aria-pressed="true"></button>
+            <button type="button" data-rotator-to="1" aria-label="Show What's your paddle" aria-pressed="false"></button>
+            <button type="button" data-rotator-to="2" aria-label="Show Any available demos" aria-pressed="false"></button>
+          </div>
+          <button class="carousel-arrow" type="button" data-rotator-next aria-label="Next highlight">→</button>
+        </div>
+      </section>
+
       <section class="shop-section" id="shop" aria-labelledby="shop-title">
         <div class="section-heading">
           <div>
@@ -84,11 +132,12 @@
           <label class="search-box">
             <span class="sr-only">Search paddles</span>
             <span aria-hidden="true">⌕</span>
-            <input id="product-search" type="search" placeholder="Find your paddle">
+            <input id="product-search" type="search" placeholder="Search paddles">
           </label>
         </div>
 
         <div class="product-grid" id="product-grid" aria-live="polite"></div>
+        <p class="inventory-error" id="inventory-error" role="alert" hidden></p>
         <p class="no-results" id="no-results" hidden>No paddles match that search. Try another name or playing style.</p>
         <div class="shop-footer">
           <p>Not sure where to start? <a href="mailto:chrisnguyenstores@gmail.com">Talk to a real player ↗</a></p>
@@ -137,7 +186,7 @@
         <button class="drawer-close" id="cart-close" type="button" aria-label="Close shopping bag">×</button>
       </div>
       <div class="cart-items" id="cart-items"></div>
-      <div class="cart-empty" id="cart-empty"><span aria-hidden="true">✳</span><p>Your bag is taking a breather.</p><a href="#shop" id="empty-shop-link">Find your paddle ↗</a></div>
+      <div class="cart-empty" id="cart-empty"><span aria-hidden="true">✳</span><p>Your bag is taking a breather.</p><a href="#shop" id="empty-shop-link">Shop paddles ↗</a></div>
       <div class="cart-summary" id="cart-summary" hidden>
         <div><span>Subtotal</span><strong id="cart-total">$0</strong></div>
         <p>Shipping and taxes calculated at checkout.</p>
